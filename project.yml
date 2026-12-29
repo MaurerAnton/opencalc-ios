@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: GPL-3.0-only
+name: OpenCalc
+options:
+  bundleIdPrefix: com.maureranton
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_TESTABILITY: YES
+    GENERATE_INFOPLIST_FILE: NO
+targets:
+  OpenCalcCore:
+    type: library.static
+    platform: iOS
+    sources:
+      - path: Sources/OpenCalcCore
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: OpenCalcCore
+        DEFINES_MODULE: YES
+
+  OpenCalc:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/OpenCalcApp
+      - path: Resources
+        optional: true
+    dependencies:
+      - target: OpenCalcCore
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: OpenCalc
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maureranton.opencalc
+        PRODUCT_NAME: OpenCalc
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: Config/Info.plist
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+
+  OpenCalcTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/OpenCalcTests
+    dependencies:
+      - target: OpenCalcCore
+      - target: OpenCalc
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maureranton.opencalc.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/OpenCalc.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OpenCalc"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+  OpenCalcUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests/OpenCalcUITests
+    dependencies:
+      - target: OpenCalc
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maureranton.opencalc.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: OpenCalc
+
+schemes:
+  OpenCalc:
+    build:
+      targets:
+        OpenCalcCore: all
+        OpenCalc: all
+        OpenCalcTests: [test]
+        OpenCalcUITests: [test]
+    test:
+      gatherCoverageData: true
+      targets:
+        - name: OpenCalcTests
+        - name: OpenCalcUITests

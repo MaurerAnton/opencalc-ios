@@ -1,0 +1,31 @@
+OpenCalc iOS - Native iOS Port
+==============================
+
+This repository is a native Swift + SwiftUI iOS port of OpenCalc by clementwzk
+(originally Darkempire78 / OpenCalc).
+
+Upstream Repository:
+  https://github.com/clementwzk/OpenCalc
+  (formerly https://github.com/Darkempire78/OpenCalc)
+
+Upstream Author & Contributors:
+  Darkempire78 (Clément W.)
+  clementwzk and OpenCalc contributors
+
+Ported Upstream Commit:
+  0584d61189e916a62a3b402223b35e1d7a3093db (short: 0584d61)
+
+Original License:
+  GNU General Public License v3.0 only (GPL-3.0-only)
+
+Target License:
+  GNU General Public License v3.0 only (GPL-3.0-only)
+
+iOS Port Author:
+  Anton Maurer <280889559+MaurerAnton@users.noreply.github.com>
+  Repository: https://github.com/MaurerAnton/opencalc-ios
+
+Original Android application includes an arbitrary-precision decimal calculator
+engine, expression parser, number formatter, history persistence, theming,
+scientific mode, and settings UI. This iOS port preserves all functionality in
+native Swift and SwiftUI.
