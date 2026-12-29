@@ -227,8 +227,7 @@ struct CalculatorView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(PlainButtonStyle())
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(viewModel.inputText)
+                .accessibilityLabel(viewModel.inputText.isEmpty ? " " : viewModel.inputText)
                 .accessibilityIdentifier("display_input")
 
                 // Live preview / final result display
@@ -250,8 +249,7 @@ struct CalculatorView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(PlainButtonStyle())
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(viewModel.resultText)
+                .accessibilityLabel(viewModel.resultText.isEmpty ? " " : viewModel.resultText)
                 .accessibilityIdentifier("display_result")
                 .simultaneousGesture(
                     LongPressGesture(minimumDuration: 0.45).onEnded { _ in

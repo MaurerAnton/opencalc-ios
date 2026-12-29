@@ -59,8 +59,11 @@ public enum HistoryDateFormatter {
             return "Yesterday"
         }
         let days = Int(diff / dayInMillis)
-        if days == 1 {
-            return "1 day ago"
+        if days == 0 && !cal.isDate(date, inSameDayAs: now) {
+            return "Yesterday"
+        }
+        if days <= 1 {
+            return "Yesterday"
         }
         if days < 7 {
             return "\(days) days ago"

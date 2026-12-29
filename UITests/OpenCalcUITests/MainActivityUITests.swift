@@ -10,6 +10,7 @@ final class MainActivityUITests: XCTestCase {
     }
 
     private func launchApp() -> XCUIApplication {
+        XCUIDevice.shared.orientation = .portrait
         let app = XCUIApplication()
         app.launchArguments = ["-UITestingReset", "YES"]
         app.launch()
