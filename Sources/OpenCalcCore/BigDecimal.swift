@@ -607,7 +607,7 @@ public struct BigDecimal: Equatable, Hashable, Comparable, CustomStringConvertib
         }
 
         let qBase = BigDecimal(isNegative: resultNeg, digits: quotientDigits, scale: workingScale)
-        let hasRem = !remainder.isEmpty && remainder != [0]
+        let hasRem = remainder.contains { $0 != 0 }
         return (qBase, hasRem ? .one : .zero)
     }
 

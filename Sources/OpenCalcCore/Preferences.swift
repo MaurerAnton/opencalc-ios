@@ -140,6 +140,9 @@ public struct PrecisionOption: Identifiable, Equatable, Sendable {
 public enum ScientificModePreferenceMigrator {
     public static func migrateScientificMode(defaults: UserDefaults, key: String = PreferencesKeys.scientificMode) -> Int {
         let raw = defaults.object(forKey: key)
+        guard let raw = raw else {
+            return saveMigratedValue(defaults: defaults, key: key, value: ScientificModeType.notActive.rawValue)
+        }
         if let num = raw as? NSNumber {
             let objCType = String(cString: num.objCType)
             if objCType == "c" || objCType == "B" {

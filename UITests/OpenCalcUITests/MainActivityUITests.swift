@@ -18,17 +18,15 @@ final class MainActivityUITests: XCTestCase {
 
     func testPortraitLaunchAndBasicAddition() {
         let app = launchApp()
-        XCTAssertTrue(app.otherElements["display_area"].waitForExistence(timeout: 5))
+        let input = app.buttons["display_input"]
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
 
         app.buttons["btn_1"].tap()
         app.buttons["btn_add"].tap()
         app.buttons["btn_2"].tap()
         app.buttons["btn_equals"].tap()
 
-        let input = app.buttons["display_input"]
-        XCTAssertTrue(input.waitForExistence(timeout: 3))
-        let label = input.label
-        XCTAssertTrue(label.contains("3"), "Expected result 3 in display_input, got: \(label)")
+        XCTAssertTrue(input.label.contains("3"), "Expected result 3 in display_input, got: \(input.label)")
     }
 
     func testLandscapeRotationAndEvaluate() {
@@ -42,8 +40,9 @@ final class MainActivityUITests: XCTestCase {
         app.buttons["btn_6"].tap()
         app.buttons["btn_equals"].tap()
 
-        let label = app.buttons["display_input"].label
-        XCTAssertTrue(label.contains("30"), "Expected 30 in landscape mode, got: \(label)")
+        let input = app.buttons["display_input"]
+        XCTAssertTrue(input.waitForExistence(timeout: 3))
+        XCTAssertTrue(input.label.contains("30"), "Expected 30 in landscape mode, got: \(input.label)")
     }
 
     func testRecreateBackgroundForegroundPreservesApp() {
@@ -64,6 +63,7 @@ final class MainActivityUITests: XCTestCase {
         XCTAssertTrue(degreeBtn.waitForExistence(timeout: 3))
 
         // Initial DEG mode: sin(30) = 0.5
+        XCTAssertTrue(app.buttons["btn_sin"].waitForExistence(timeout: 3))
         app.buttons["btn_sin"].tap()
         app.buttons["btn_3"].tap()
         app.buttons["btn_0"].tap()
@@ -80,11 +80,9 @@ final class MainActivityUITests: XCTestCase {
 
         // Toggle INV mode
         let invBtn = app.buttons["btn_inv"]
-        XCTAssertTrue(invBtn.exists)
+        XCTAssertTrue(invBtn.waitForExistence(timeout: 3))
         invBtn.tap()
-        let sinBtn = app.buttons["btn_sin"]
-        XCTAssertTrue(sinBtn.waitForExistence(timeout: 3))
-        XCTAssertTrue(sinBtn.label.contains("sin⁻¹") || sinBtn.exists)
+        XCTAssertTrue(app.buttons["btn_sin"].exists)
     }
 
     func testHistoryOpenRestoreAndClear() {

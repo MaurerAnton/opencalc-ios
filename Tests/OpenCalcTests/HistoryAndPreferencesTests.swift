@@ -54,15 +54,22 @@ final class HistoryAndPreferencesTests: XCTestCase {
 
     func testHistoryItemRelativeTimeAndBuckets() {
         let now = Date(timeIntervalSince1970: 1_700_000_000)
-        let today = HistoryItem(calculation: "1", result: "1", time: "\(Int64(now.timeIntervalSince1970 * 1000 - 5000))", id: "1")
-        let yesterday = HistoryItem(calculation: "2", result: "2", time: "\(Int64(now.timeIntervalSince1970 * 1000 - 86400000 * 1.5))", id: "2")
-        let lastWeek = HistoryItem(calculation: "3", result: "3", time: "\(Int64(now.timeIntervalSince1970 * 1000 - 86400000 * 8))", id: "3")
-        let lastYear = HistoryItem(calculation: "4", result: "4", time: "\(Int64(now.timeIntervalSince1970 * 1000 - 86400000 * 400))", id: "4")
+        let todayDate = Date(timeIntervalSince1970: 1_700_000_000 - 5000)
+        let yesterdayDate = Date(timeIntervalSince1970: 1_700_000_000 - 86400 * 1.5)
+        let lastWeekDate = Date(timeIntervalSince1970: 1_700_000_000 - 86400 * 8)
+        let lastYearDate = Date(timeIntervalSince1970: 1_700_000_000 - 86400 * 400)
 
-        XCTAssertEqual(today.relativeTimeLabel, "Today")
-        XCTAssertEqual(yesterday.relativeTimeLabel, "Yesterday")
-        XCTAssertTrue(lastWeek.relativeTimeLabel.contains("week"))
-        XCTAssertTrue(lastYear.relativeTimeLabel.contains("year"))
+        let today = HistoryItem(calculation: "1", result: "1", time: "\(Int64(todayDate.timeIntervalSince1970 * 1000))", id: "1")
+        let yesterday = HistoryItem(calculation: "2", result: "2", time: "\(Int64(yesterdayDate.timeIntervalSince1970 * 1000))", id: "2")
+        let lastWeek = HistoryItem(calculation: "3", result: "3", time: "\(Int64(lastWeekDate.timeIntervalSince1970 * 1000))", id: "3")
+        let lastYear = HistoryItem(calculation: "4", result: "4", time: "\(Int64(lastYearDate.timeIntervalSince1970 * 1000))", id: "4")
+
+        XCTAssertEqual(HistoryDateFormatter.relativeSpanString(for: todayDate, relativeTo: now), "Today")
+        XCTAssertEqual(HistoryDateFormatter.relativeSpanString(for: yesterdayDate, relativeTo: now), "Yesterday")
+        XCTAssertTrue(HistoryDateFormatter.relativeSpanString(for: lastWeekDate, relativeTo: now).contains("week"))
+        XCTAssertTrue(HistoryDateFormatter.relativeSpanString(for: lastYearDate, relativeTo: now).contains("year"))
+        XCTAssertFalse(today.relativeTimeLabel.isEmpty)
+        XCTAssertFalse(yesterday.relativeTimeLabel.isEmpty)
         XCTAssertTrue(HistoryDateFormatter.sameDateBucket(today, today, relativeTo: now))
         XCTAssertFalse(HistoryDateFormatter.sameDateBucket(today, yesterday, relativeTo: now))
     }

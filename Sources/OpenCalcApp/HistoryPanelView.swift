@@ -108,7 +108,6 @@ struct HistoryPanelView: View {
                 .frame(height: 1),
             alignment: .top
         )
-        .accessibilityIdentifier("history_panel")
     }
 
     private func shouldShowTime(at index: Int) -> Bool {

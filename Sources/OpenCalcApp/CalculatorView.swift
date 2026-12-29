@@ -15,6 +15,7 @@ struct CalculatorView: View {
     @State private var showAbout = false
     @State private var showDonation = false
     @State private var showClearHistoryConfirm = false
+    @State private var showAppMenu = false
     @State private var copiedBannerText: String? = nil
 
     var body: some View {
@@ -47,6 +48,26 @@ struct CalculatorView: View {
             DonationView()
                 .environment(\.themePalette, palette)
                 .environment(\.colorScheme, colorScheme)
+        }
+        .confirmationDialog("OpenCalc", isPresented: $showAppMenu, titleVisibility: .hidden) {
+            Button("Clear history", role: .destructive) {
+                if viewModel.history.isEmpty {
+                    copiedBannerText = "History is already empty"
+                    autoClearBanner()
+                } else {
+                    showClearHistoryConfirm = true
+                }
+            }
+            Button("Settings") {
+                showSettings = true
+            }
+            Button("About") {
+                showAbout = true
+            }
+            Button("Support us") {
+                showDonation = true
+            }
+            Button("Cancel", role: .cancel) {}
         }
         .confirmationDialog("Clear history?", isPresented: $showClearHistoryConfirm, titleVisibility: .visible) {
             Button("Clear history", role: .destructive) {
@@ -81,47 +102,19 @@ struct CalculatorView: View {
                         .accessibilityIdentifier("label_degree_badge")
                 }
                 Spacer()
-                Menu {
-                    Button {
-                        if viewModel.history.isEmpty {
-                            copiedBannerText = "History is already empty"
-                            autoClearBanner()
-                        } else {
-                            showClearHistoryConfirm = true
-                        }
-                    } label: {
-                        Label("Clear history", systemImage: "trash")
-                    }
-                    .accessibilityIdentifier("menu_clear_history")
-
-                    Button {
-                        showSettings = true
-                    } label: {
-                        Label("Settings", systemImage: "gearshape")
-                    }
-                    .accessibilityIdentifier("menu_settings")
-
-                    Button {
-                        showAbout = true
-                    } label: {
-                        Label("About", systemImage: "info.circle")
-                    }
-                    .accessibilityIdentifier("menu_about")
-
-                    Button {
-                        showDonation = true
-                    } label: {
-                        Label("Support us", systemImage: "heart")
-                    }
-                    .accessibilityIdentifier("menu_donate")
+                Button {
+                    showAppMenu = true
                 } label: {
                     Image(systemName: "ellipsis")
                         .rotationEffect(.degrees(90))
                         .font(.system(size: 22, weight: .semibold))
                         .foregroundColor(palette.textPrimary)
                         .frame(width: 44, height: 44, alignment: .center)
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(PlainButtonStyle())
                 .accessibilityIdentifier("btn_menu")
+                .accessibilityLabel("Menu")
             }
             .padding(.horizontal, 8)
             .padding(.top, 4)
@@ -167,40 +160,19 @@ struct CalculatorView: View {
                     .foregroundColor(palette.textTertiary)
                     .accessibilityIdentifier("label_degree_badge")
                 Spacer()
-                Menu {
-                    Button {
-                        if viewModel.history.isEmpty {
-                            copiedBannerText = "History is already empty"
-                            autoClearBanner()
-                        } else {
-                            showClearHistoryConfirm = true
-                        }
-                    } label: {
-                        Label("Clear history", systemImage: "trash")
-                    }
-                    Button {
-                        showSettings = true
-                    } label: {
-                        Label("Settings", systemImage: "gearshape")
-                    }
-                    Button {
-                        showAbout = true
-                    } label: {
-                        Label("About", systemImage: "info.circle")
-                    }
-                    Button {
-                        showDonation = true
-                    } label: {
-                        Label("Support us", systemImage: "heart")
-                    }
+                Button {
+                    showAppMenu = true
                 } label: {
                     Image(systemName: "ellipsis")
                         .rotationEffect(.degrees(90))
                         .font(.system(size: 18, weight: .semibold))
                         .foregroundColor(palette.textPrimary)
-                        .frame(width: 36, height: 30)
+                        .frame(width: 36, height: 30, alignment: .center)
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(PlainButtonStyle())
                 .accessibilityIdentifier("btn_menu")
+                .accessibilityLabel("Menu")
             }
             .padding(.horizontal, 10)
             .frame(height: 30)
@@ -255,6 +227,8 @@ struct CalculatorView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(PlainButtonStyle())
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(viewModel.inputText)
                 .accessibilityIdentifier("display_input")
 
                 // Live preview / final result display
@@ -276,6 +250,9 @@ struct CalculatorView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(PlainButtonStyle())
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(viewModel.resultText)
+                .accessibilityIdentifier("display_result")
                 .simultaneousGesture(
                     LongPressGesture(minimumDuration: 0.45).onEnded { _ in
                         if viewModel.preferences.longClickToCopyValue && !viewModel.resultText.isEmpty {
@@ -285,11 +262,9 @@ struct CalculatorView: View {
                         }
                     }
                 )
-                .accessibilityIdentifier("display_result")
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
             .background(palette.foreground)
-            .accessibilityIdentifier("display_area")
         }
     }
 

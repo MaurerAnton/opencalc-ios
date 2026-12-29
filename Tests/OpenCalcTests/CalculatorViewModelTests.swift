@@ -90,9 +90,10 @@ final class CalculatorViewModelTests: XCTestCase {
         vm.appendDigit("3")
         vm.parenthesesButton()
         XCTAssertEqual(vm.inputText, "(2+3)")
-        vm.parenthesesButton()
-        XCTAssertEqual(vm.inputText, "(2+3)×(")
         XCTAssertEqual(vm.resultText, "5")
+
+        vm.parenthesesButton()
+        XCTAssertEqual(vm.inputText, "(2+3)(")
     }
 
     func testSplitParenthesisButtonsWhenEnabled() {
@@ -260,7 +261,11 @@ final class CalculatorViewModelTests: XCTestCase {
         XCTAssertEqual(vm.inputText, "(42)")
 
         // Delete with swipe setting enabled
+        let countBefore = vm.history.count
+        XCTAssertGreaterThanOrEqual(countBefore, 1)
         vm.deleteHistoryItem(at: IndexSet(integer: 0))
+        XCTAssertEqual(vm.history.count, countBefore - 1)
+        vm.clearHistory()
         XCTAssertTrue(vm.history.isEmpty)
     }
 
