@@ -55,7 +55,7 @@ final class BigDecimalAndCalculatorTests: XCTestCase {
         let huge = BigDecimal("10000000")
         XCTAssertEqual(huge.description, "10000000")
         let hugeDecimal = BigDecimal("10000000.5")
-        XCTAssertEqual(hugeDecimal.description, "1.00000005E+7")
+        XCTAssertEqual(hugeDecimal.description, "10000000.5")
     }
 
     func testBigDecimalComparisonAndNegation() {

@@ -30,7 +30,9 @@ struct CalculatorView: View {
                 }
             }
         }
-        .sensoryFeedback(.impact(weight: .light), trigger: viewModel.hapticPulse)
+        .onChange(of: viewModel.hapticPulse) { _ in
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        }
         .sheet(isPresented: $showSettings) {
             SettingsView(viewModel: viewModel)
                 .environment(\.themePalette, palette)

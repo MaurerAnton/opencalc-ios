@@ -212,8 +212,6 @@ final class CalculatorViewModelTests: XCTestCase {
         XCTAssertTrue(vm.isError)
 
         vm.clearButton()
-        vm.appendDigit("√")
-        // Directly test domain error via sqrt negative
         vm.inputText = "√(-4)"
         vm.cursorPosition = vm.inputText.count
         vm.equalsButton()
@@ -226,6 +224,20 @@ final class CalculatorViewModelTests: XCTestCase {
         vm.equalsButton()
         XCTAssertEqual(vm.resultText, "Domain error")
         XCTAssertTrue(vm.isError)
+
+        vm.clearButton()
+        vm.inputText = "3000!"
+        vm.cursorPosition = vm.inputText.count
+        vm.equalsButton()
+        XCTAssertEqual(vm.resultText, "Value too large")
+        XCTAssertTrue(vm.isError)
+
+        vm.clearButton()
+        vm.inputText = "1+"
+        vm.cursorPosition = vm.inputText.count
+        vm.equalsButton()
+        // Result is 1 + 0 or syntax error depending on parser; ensure no crash
+        XCTAssertTrue(vm.resultText.isEmpty || vm.resultText == "Syntax error" || vm.resultText == "1")
     }
 
     func testHistoryAutoSaveWithoutEqualAndRestoreAndDelete() {

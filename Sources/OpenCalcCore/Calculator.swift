@@ -414,7 +414,7 @@ public final class Calculator {
                 state.syntaxError = true
             }
             if eat("^") {
-                x = calculator.exponentiation(x, parseFactor: parseFactor(), state: &state)
+                x = calculator.exponentiation(x: x, parseFactor: parseFactor(), state: &state)
             }
             return x
         }
@@ -452,7 +452,7 @@ public final class Calculator {
                         }
                     } else {
                         let gammaInput = x.add(BigDecimal.one)
-                        x = gammaLanczos(x: gammaInput)
+                        x = calculator.gammaLanczos(x: gammaInput)
                     }
                 }
             case "ln":

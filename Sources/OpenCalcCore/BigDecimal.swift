@@ -42,11 +42,11 @@ public struct BigDecimal: Equatable, Hashable, Comparable, CustomStringConvertib
     }
 
     public var doubleValue: Double {
-        Double(description)
+        Double(description) ?? 0.0
     }
 
     public var floatValue: Float {
-        Float(description)
+        Float(description) ?? 0.0
     }
 
     public var intValue: Int {
@@ -93,6 +93,15 @@ public struct BigDecimal: Equatable, Hashable, Comparable, CustomStringConvertib
 
     public init(_ value: String) {
         self = BigDecimal.parse(value)
+    }
+
+    public init(_ value: Double) {
+        self = BigDecimal.parse(Double.descriptionEqualToString(value))
+    }
+
+    public init(_ value: Double, precision: Int) {
+        let base = BigDecimal.parse(Double.descriptionEqualToString(value))
+        self = base.round(toPrecision: precision, roundingMode: .halfEven)
     }
 
     public init(double value: Double) {

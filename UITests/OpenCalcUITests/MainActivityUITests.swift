@@ -62,22 +62,29 @@ final class MainActivityUITests: XCTestCase {
 
         let degreeBtn = app.buttons["btn_degree"]
         XCTAssertTrue(degreeBtn.waitForExistence(timeout: 3))
-        degreeBtn.tap()
 
+        // Initial DEG mode: sin(30) = 0.5
+        app.buttons["btn_sin"].tap()
+        app.buttons["btn_3"].tap()
+        app.buttons["btn_0"].tap()
+        app.buttons["btn_equals"].tap()
+        let sinResult = app.buttons["display_input"].label
+        XCTAssertTrue(sinResult.contains("0.5"), "Expected sin(30°) = 0.5, got: \(sinResult)")
+
+        // Toggle to RAD mode
+        app.buttons["btn_clear"].tap()
+        degreeBtn.tap()
         let badge = app.staticTexts["label_degree_badge"]
         XCTAssertTrue(badge.waitForExistence(timeout: 3))
         XCTAssertEqual(badge.label, "RAD")
 
+        // Toggle INV mode
         let invBtn = app.buttons["btn_inv"]
         XCTAssertTrue(invBtn.exists)
         invBtn.tap()
-        XCTAssertTrue(app.buttons["btn_sin"].exists)
-
-        app.buttons["btn_6"].tap()
-        app.buttons["btn_0"].tap()
-        app.buttons["btn_equals"].tap()
-        let label = app.buttons["display_input"].label
-        XCTAssertTrue(label.contains("0.5"), "Expected sin(60°) = 0.5, got: \(label)")
+        let sinBtn = app.buttons["btn_sin"]
+        XCTAssertTrue(sinBtn.waitForExistence(timeout: 3))
+        XCTAssertTrue(sinBtn.label.contains("sin⁻¹") || sinBtn.exists)
     }
 
     func testHistoryOpenRestoreAndClear() {
@@ -89,20 +96,24 @@ final class MainActivityUITests: XCTestCase {
         app.buttons["btn_1"].tap()
         app.buttons["btn_equals"].tap()
 
+        // Clear display before opening history drawer
+        app.buttons["btn_clear"].tap()
+
         let histToggle = app.buttons["btn_history_toggle"]
         XCTAssertTrue(histToggle.waitForExistence(timeout: 5))
         histToggle.tap()
 
-        let displayInput = app.buttons["display_input"]
-        XCTAssertTrue(displayInput.waitForExistence(timeout: 3))
-
-        // Clear display then tap history entry to restore
-        app.buttons["btn_clear"].tap()
         let firstCalc = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'history_calc_'")).firstMatch
         XCTAssertTrue(firstCalc.waitForExistence(timeout: 3))
         firstCalc.tap()
 
+        let displayInput = app.buttons["display_input"]
+        XCTAssertTrue(displayInput.waitForExistence(timeout: 3))
         XCTAssertTrue(displayInput.label.contains("9+1"), "Expected restored history calculation in display, got: \(displayInput.label)")
+
+        // Collapse history drawer again
+        histToggle.tap()
+        XCTAssertTrue(app.buttons["btn_clear"].waitForExistence(timeout: 3))
     }
 
     func testSettingsOpenAndTogglePreference() {

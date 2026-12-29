@@ -2,6 +2,7 @@
 // OpenCalcApp.swift - Main application entry point
 
 import SwiftUI
+import UIKit
 import OpenCalcCore
 
 @main
