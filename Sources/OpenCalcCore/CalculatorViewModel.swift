@@ -163,6 +163,7 @@ public final class CalculatorViewModel: ObservableObject {
 
     public func updateDisplay(value: String, cursor: Int? = nil) {
         let currentCursor = min(max(cursor ?? cursorPosition, 0), inputText.count)
+        cursorPosition = currentCursor
         let valueNoSeparators = value.replacingOccurrences(of: groupingSeparatorSymbol, with: "")
         let isValueInt = Int(valueNoSeparators) != nil
 

@@ -51,18 +51,15 @@ public enum HistoryDateFormatter {
             return "in the future"
         }
         let dayInMillis: TimeInterval = 86_400
+        let cal = Calendar.current
         if diff < dayInMillis {
-            let cal = Calendar.current
             if cal.isDate(date, inSameDayAs: now) {
                 return "Today"
             }
             return "Yesterday"
         }
         let days = Int(diff / dayInMillis)
-        if days == 0 && !cal.isDate(date, inSameDayAs: now) {
-            return "Yesterday"
-        }
-        if days <= 1 {
+        if days <= 1 || cal.isDate(date, inSameDayAs: now) {
             return "Yesterday"
         }
         if days < 7 {

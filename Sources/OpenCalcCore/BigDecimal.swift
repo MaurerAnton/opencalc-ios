@@ -114,7 +114,7 @@ public struct BigDecimal: Equatable, Hashable, Comparable, CustomStringConvertib
     }
 
     private init(isNegative: Bool, digits: [UInt8], scale: Int) {
-        var d = digits
+        let d = digits
         var idx = 0
         while idx < d.count && d[idx] == 0 {
             idx += 1
